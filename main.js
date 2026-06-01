@@ -1,11 +1,20 @@
-let quill = new Quill('#editor-container', {
-  theme: 'snow'
-});
+const editorContainer = document.getElementById('editor-container');
 
-let form = document.getElementById('post-form');
-let hiddenInput = document.getElementById('hidden-message');
+if (editorContainer) {
+  const quill = new Quill('#editor-container', { theme: 'snow' });
 
-form.onsubmit = function() {
-  hiddenInput.value = quill.root.innerHTML;
-  }
+  document.getElementById('post-form').onsubmit = function () {
+    document.getElementById('hidden-message').value = quill.root.innerHTML;
+  };
+}
+
+const navbar = document.querySelector('.navbar');
+
+if (navbar) {
+  const stickyTop = navbar.offsetTop;
+
+  window.addEventListener('scroll', function () {
+    navbar.classList.toggle('is-fixed', window.scrollY >= stickyTop);
+  });
+}
 
